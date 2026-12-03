@@ -1,0 +1,48 @@
+name: Pensum CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pensum-ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26.13.1
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Fetch main for change detection
+        run: git fetch origin main:refs/remotes/origin/main
+
+      - name: Check changed files
+        run: pnpm run check:changed
+
+      - name: Typecheck brand package
+        run: pnpm --filter @pensum/brand typecheck
+
+      - name: Verify brand copy
+        run: node scripts/pensum/verify-brand.ts

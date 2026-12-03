@@ -8,3 +8,9 @@ packages/source-control-github/schema/** linguist-generated
 packages/issue-tracker-linear/schema/** linguist-generated
 apps/server/schema/** linguist-generated
 **/*.graphql.ts linguist-generated
+
+# Pensum-owned artwork: keep our bytes when upstream changes the same files.
+assets/** merge=pensum-ours
+apps/web/public/favicon* merge=pensum-ours
+apps/web/public/apple-touch-icon.png merge=pensum-ours
+apps/web/public/icon-*.png merge=pensum-ours

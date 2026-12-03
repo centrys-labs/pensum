@@ -1,0 +1,10 @@
+{
+  "upstreamRepository": "pingdotgg/t3code",
+  "upstreamTag": "v0.1.13",
+  "upstreamCommit": "bc0f04da94f64b5e487c598761a43b4cf06b2ac9",
+  "upstreamMain": "dfba2c3b056816d0817fc9bfa2203689fa6b4469",
+  "forkPoint": "89ba000739860234ab35d78ea70b9084c81d23c7",
+  "syncedAt": "2026-12-03T03:38:03Z",
+  "pensumVersion": "0.2.0-dev",
+  "notes": "v0.1.13 is an ancestor of the fork point. The fork is 1,527 commits after v0.1.13 and 492 commits behind upstream main."
+}
