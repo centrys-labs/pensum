@@ -38,4 +38,5 @@ export const MOBILE = {
   bundleIdDev: "app.pensum.mobile.dev",
   bundleIdPreview: "app.pensum.mobile.preview",
   hostedAppHost: "app.pensum.app",
+  relyingParty: "clerk.pensum.app",
 } as const;

@@ -1,1 +1,3 @@
-export const PRIVACY_POLICY_URL = "https://t3.codes/privacy-policy";
+import { URLS } from "@pensum/brand";
+
+export const PRIVACY_POLICY_URL = URLS.privacy;

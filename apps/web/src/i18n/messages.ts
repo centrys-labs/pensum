@@ -1,3 +1,4 @@
+import { rebrandCopy } from "@pensum/brand/copy";
 import { decodeOptions, getReactI18nCache, gtFallback, type useMessages } from "gt-react";
 
 import { DEFAULT_LOCALE } from "./locales";
@@ -36,4 +37,6 @@ function resolve(message: string, variables: Parameters<MessageResolver>[1] = {}
  * (toasts, stores, announcements). Components use `useMessages()` so they re-render on a switch.
  */
 export const m = ((message, variables) =>
-  typeof message === "string" ? resolve(message, variables) : message) as MessageResolver;
+  typeof message === "string"
+    ? rebrandCopy(resolve(message, variables))
+    : message) as MessageResolver;

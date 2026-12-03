@@ -8,6 +8,7 @@ import { defineProject, type TestProjectInlineConfiguration } from "vite-plus/te
 import "vite-plus/test/config";
 import { defineConfig, type Connect, type Plugin } from "vite-plus";
 import * as Hash from "effect/Hash";
+import { PRODUCT } from "@pensum/brand";
 import pkg from "./package.json" with { type: "json" };
 import pdfjsPkg from "pdfjs-dist/package.json" with { type: "json" };
 
@@ -258,6 +259,28 @@ function bundledDevStableNamesPlugin(): Plugin {
   };
 }
 
+// React copy goes through GT directly, so a source transform is the only seam that
+// covers useMessages, T, and msg without editing hundreds of strings.
+function pensumCopyPlugin(): Plugin {
+  const replacements = [
+    ["T3 Code CLI", `${PRODUCT.name} CLI`],
+    ["T3 Code", PRODUCT.name],
+    ["T3 Connect", `${PRODUCT.name} Connect`],
+    ["t3.codes", PRODUCT.domain],
+  ] as const;
+
+  return {
+    name: "pensum:copy",
+    enforce: "pre",
+    transform(code, id) {
+      if (!id.includes("/apps/web/src/") || !/\.(ts|tsx)$/.test(id)) return null;
+      let next = code;
+      for (const [from, to] of replacements) next = next.replaceAll(from, to);
+      return next === code ? null : { code: next, map: null };
+    },
+  };
+}
+
 // Stamps index.html's title with the name branding.ts resolves once the app
 // loads, so a tab opens on the right channel instead of flashing another's.
 // Desktop swaps in its injected branding from an inline script in index.html.
@@ -274,7 +297,7 @@ function bootstrapTitlePlugin(): Plugin {
         hostedAppChannel: configuredHostedAppChannel,
         development,
       });
-      const title = formatAppDisplayName({ baseName: "T3 Code", stageLabel });
+      const title = formatAppDisplayName({ baseName: PRODUCT.name, stageLabel });
       return html.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
     },
   };
@@ -307,6 +330,7 @@ export default defineConfig(({ command, mode }) => {
     },
     assetsInclude: ["**/*.wasm"],
     plugins: [
+      pensumCopyPlugin(),
       bootstrapTitlePlugin(),
       devCompressionPlugin(),
       chunkCycleGuardPlugin(),

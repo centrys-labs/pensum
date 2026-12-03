@@ -1,4 +1,6 @@
-const DEFAULT_MARKETING_SITE_URL = "https://t3.codes";
+import { URLS } from "@pensum/brand";
+
+const DEFAULT_MARKETING_SITE_URL = URLS.marketing;
 
 function resolveMarketingSiteUrl(override: string | undefined): URL {
   try {
